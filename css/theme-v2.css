@@ -1,0 +1,432 @@
+/* ============================================================
+   TH KÖLN V2 — Konsistentes Violett-Design
+   Einzelne Akzentfarbe: Violett #b43092
+   Orange/Rot nur im Gradient-Streifen oben
+   ============================================================ */
+
+:root {
+  --bg-primary:     #ffffff;
+  --bg-secondary:   #f5f0f9;
+  --bg-card:        #ffffff;
+  --accent:         #b43092;
+  --accent-hover:   #922885;
+  --accent-orange:  #ea5a00;
+  --accent-red:     #c81e0f;
+  --accent-glow:    rgba(180, 48, 146, 0.12);
+  --accent-glow-lg: rgba(180, 48, 146, 0.20);
+  --text-primary:   #1a1a1a;
+  --text-secondary: #3d3d3d;
+  --text-muted:     #767676;
+  --border:         rgba(180, 48, 146, 0.14);
+  --border-hover:   rgba(180, 48, 146, 0.45);
+}
+
+/* ============================================================
+   GRADIENT-STREIFEN — einziger Ort für Rot & Orange
+   ============================================================ */
+body::before {
+  content: '';
+  display: block;
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 5px;
+  background: linear-gradient(to right, #c81e0f 0%, #ea5a00 45%, #b43092 100%);
+  z-index: 200;
+}
+
+/* ============================================================
+   NAV
+   ============================================================ */
+.nav {
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid rgba(180, 48, 146, 0.10);
+  top: 5px;
+}
+
+.nav__logo {
+  color: var(--accent);
+}
+
+.nav__logo:hover {
+  color: var(--accent-hover);
+}
+
+.nav__links a {
+  color: var(--text-muted);
+}
+
+.nav__links a:hover {
+  color: var(--accent);
+  background: rgba(180, 48, 146, 0.05);
+}
+
+.lang-toggle {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.lang-toggle:hover {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+/* ============================================================
+   HERO — Dunkelviolett als einziger starker Farbblock
+   ============================================================ */
+.hero--v2 {
+  background: #2e0a42;
+}
+
+.hero--v2 .hero__subtitle {
+  color: rgba(255, 255, 255, 0.60);
+  letter-spacing: 0.08em;
+}
+
+.hero--v2 .hero__tagline {
+  color: #ffffff;
+  font-size: clamp(2.8rem, 5.5vw, 5rem);
+  line-height: 1.1;
+}
+
+.hero--v2 .hero__tagline em {
+  font-style: normal;
+  color: #d97aed;
+}
+
+.hero--v2 .hero__body {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.hero--v2 .hero__scroll-hint {
+  color: rgba(255, 255, 255, 0.40);
+}
+
+/* Photo: abgerundetes Rechteck, Violett-Akzent */
+.hero__photo-wrap--v2 .hero__photo {
+  border-radius: 14px;
+  border: 3px solid rgba(180, 48, 146, 0.60);
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.40);
+  width: 240px;
+  height: 280px;
+  object-fit: cover;
+  object-position: center top;
+}
+
+/* Hero-Buttons: hell auf dunklem BG */
+.hero--v2 .btn--primary {
+  background: var(--accent);
+  color: #ffffff;
+  box-shadow: 0 4px 20px rgba(180, 48, 146, 0.45);
+}
+
+.hero--v2 .btn--primary:hover {
+  background: var(--accent-hover);
+  color: #ffffff;
+  box-shadow: 0 6px 28px rgba(180, 48, 146, 0.60);
+}
+
+.hero--v2 .btn--secondary {
+  color: rgba(255, 255, 255, 0.90);
+  border-color: rgba(255, 255, 255, 0.40);
+  background: transparent;
+}
+
+.hero--v2 .btn--secondary:hover {
+  background: rgba(255, 255, 255, 0.10);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.70);
+}
+
+/* ============================================================
+   STATS-BANNER — Dezent violett getönt, kein Farbsprung
+   ============================================================ */
+.stats--v2 {
+  background: var(--bg-secondary);
+  border-top: 1px solid rgba(180, 48, 146, 0.10);
+  border-bottom: 1px solid rgba(180, 48, 146, 0.10);
+}
+
+.stats--v2 .stats__number {
+  color: var(--accent);
+  font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+}
+
+.stats--v2 .stats__label {
+  color: var(--text-muted);
+}
+
+/* ============================================================
+   H2 — Dunkel mit violettem Unterstrich-Akzent
+   ============================================================ */
+h2 {
+  color: var(--text-primary);
+  display: inline-block;
+  padding-bottom: 0.3rem;
+  border-bottom: 3px solid var(--accent);
+  margin-bottom: 2.5rem;
+}
+
+/* ============================================================
+   VITA — Timeline, einheitlich Violett
+   ============================================================ */
+.vita {
+  background: var(--bg-primary);
+}
+
+.timeline::before {
+  background: linear-gradient(to bottom, var(--accent) 0%, rgba(180, 48, 146, 0.08) 100%);
+}
+
+.timeline__dot {
+  background: var(--accent);
+  box-shadow: 0 0 10px rgba(180, 48, 146, 0.40);
+}
+
+.timeline__year {
+  color: var(--accent);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.timeline__content h3 {
+  color: var(--text-primary);
+}
+
+/* ============================================================
+   TABS — Pill-Stil, Violett
+   ============================================================ */
+.tabs-section {
+  background: var(--bg-primary);
+}
+
+.tabs {
+  border-bottom: 1px solid rgba(180, 48, 146, 0.12);
+  gap: 0.4rem;
+  margin-bottom: 2.5rem;
+}
+
+.tab-btn {
+  border-bottom: 2px solid transparent;
+  border-radius: 6px 6px 0 0;
+  padding: 0.55rem 1.3rem;
+  color: var(--text-muted);
+  background: transparent;
+  margin-bottom: -1px;
+  transition: background var(--transition), color var(--transition),
+              border-color var(--transition);
+}
+
+.tab-btn:hover {
+  color: var(--accent);
+  background: rgba(180, 48, 146, 0.05);
+}
+
+.tab-btn--active {
+  color: var(--accent);
+  background: rgba(180, 48, 146, 0.06);
+  border-bottom-color: var(--accent);
+}
+
+.tab-btn--active:hover {
+  background: rgba(180, 48, 146, 0.09);
+}
+
+/* ============================================================
+   KARTEN — Einheitlich Violett-Hover, kein Left-Border
+   ============================================================ */
+.course-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+}
+
+.course-card:hover {
+  border-color: var(--border-hover);
+  box-shadow: 0 6px 24px var(--accent-glow);
+  transform: translateY(-3px);
+}
+
+.course-card__tag {
+  color: var(--accent);
+}
+
+.course-card__topics li::before {
+  color: var(--accent);
+}
+
+.research-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+}
+
+.research-card:hover {
+  border-color: var(--border-hover);
+  box-shadow: 0 6px 24px var(--accent-glow);
+  transform: translateY(-3px);
+}
+
+.research-card__icon {
+  color: var(--accent);
+}
+
+/* ============================================================
+   KOOPERATION — Dezente Violett-Akzente
+   ============================================================ */
+.flow-wrap {
+  background: var(--bg-secondary);
+  border-color: rgba(180, 48, 146, 0.14);
+}
+
+.flow__heading {
+  color: var(--accent);
+}
+
+.flow-step__icon {
+  background: rgba(180, 48, 146, 0.08);
+  border-color: rgba(180, 48, 146, 0.18);
+  font-size: 1.2rem;
+}
+
+.flow-step:hover .flow-step__icon {
+  background: rgba(180, 48, 146, 0.16);
+  border-color: var(--accent);
+}
+
+.flow-arrow {
+  color: var(--accent);
+  opacity: 0.60;
+}
+
+.coop-focus-box {
+  background: var(--bg-secondary);
+  border-color: rgba(180, 48, 146, 0.14);
+}
+
+.coop-focus-box h4 {
+  color: var(--text-muted);
+}
+
+.focus-tag {
+  background: rgba(180, 48, 146, 0.07);
+  border-color: rgba(180, 48, 146, 0.15);
+  color: var(--accent);
+}
+
+.focus-tag:hover {
+  background: rgba(180, 48, 146, 0.14);
+  border-color: var(--accent);
+}
+
+.coop__formats li::before {
+  color: var(--accent);
+}
+
+/* ============================================================
+   BUTTONS — Violett global
+   ============================================================ */
+.btn--primary {
+  background: var(--accent);
+  color: #ffffff;
+  box-shadow: 0 4px 16px rgba(180, 48, 146, 0.30);
+}
+
+.btn--primary:hover {
+  background: var(--accent-hover);
+  color: #ffffff;
+  box-shadow: 0 6px 24px rgba(180, 48, 146, 0.45);
+}
+
+.btn--secondary {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: transparent;
+}
+
+.btn--secondary:hover {
+  background: rgba(180, 48, 146, 0.07);
+  color: var(--accent);
+}
+
+/* ============================================================
+   KONTAKT — Hell, konsistent mit dem Rest
+   ============================================================ */
+.kontakt--v2 {
+  background: var(--bg-secondary);
+}
+
+.kontakt--v2 h2 {
+  color: var(--text-primary);
+}
+
+.kontakt--v2 .kontakt__intro {
+  color: var(--text-secondary);
+}
+
+.kontakt--v2 .kontakt-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+}
+
+.kontakt--v2 .kontakt-card:hover {
+  border-color: var(--border-hover);
+  box-shadow: 0 6px 24px var(--accent-glow);
+  transform: translateY(-4px);
+}
+
+.kontakt--v2 .kontakt-card__label {
+  color: var(--text-muted);
+}
+
+.kontakt--v2 .kontakt-card__value {
+  color: var(--accent);
+}
+
+.kontakt--v2 .kontakt-card__icon--text {
+  color: var(--accent);
+}
+
+/* ============================================================
+   FOOTER — Dunkles Violett als ruhiger Abschluss
+   ============================================================ */
+.footer {
+  background: #2e0a42;
+  border-top: none;
+}
+
+.footer__copy {
+  color: rgba(255, 255, 255, 0.42);
+}
+
+.footer__links a {
+  color: rgba(255, 255, 255, 0.42);
+}
+
+.footer__links a:hover {
+  color: rgba(255, 255, 255, 0.80);
+}
+
+/* ============================================================
+   SCROLL-ANIMATION
+   ============================================================ */
+.animate-on-scroll {
+  transform: translateY(20px);
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 900px) {
+  .hero__photo-wrap--v2 .hero__photo {
+    width: 200px;
+    height: 240px;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero__photo-wrap--v2 .hero__photo {
+    width: 150px;
+    height: 180px;
+  }
+}
